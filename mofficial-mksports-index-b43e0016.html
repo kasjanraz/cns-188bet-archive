@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>信息卡片 · MK体育 日常参考页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f4ed;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #1e2a32;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page {
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    /* 主视觉卡片 — 类似干净的文章抬头 */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 3rem 2.5rem 2.8rem;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.02);
+      margin-bottom: 3rem;
+      border: 1px solid #eae6de;
+    }
+
+    .hero-card h1 {
+      font-size: 2.4rem;
+      font-weight: 520;
+      letter-spacing: -0.02em;
+      color: #1e2a32;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .hero-card .meta-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      color: #4a5a64;
+      font-size: 0.95rem;
+      margin-bottom: 1.6rem;
+      border-bottom: 1px solid #ede9e0;
+      padding-bottom: 1.2rem;
+    }
+
+    .hero-card .meta-line span {
+      background: #eae6de;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #3b4a54;
+    }
+
+    .hero-card p {
+      font-size: 1.08rem;
+      color: #2a3a44;
+      max-width: 85%;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 2rem 1.5rem;
+      }
+      .hero-card h1 {
+        font-size: 1.8rem;
+      }
+      .hero-card p {
+        max-width: 100%;
+        font-size: 1rem;
+      }
+    }
+
+    /* 段落 + 引用 / 提示框 混合排版 */
+    .reading-section {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+      margin-bottom: 3.2rem;
+    }
+
+    .text-block {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 2.2rem;
+      border: 1px solid #eae6de;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .text-block h2 {
+      font-size: 1.5rem;
+      font-weight: 490;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.9rem;
+      color: #1a2a32;
+      border-left: 5px solid #b8aa92;
+      padding-left: 1rem;
+    }
+
+    .text-block p {
+      margin-bottom: 1rem;
+      color: #203038;
+    }
+
+    .text-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 引用块 / 提示框 */
+    .inset-box {
+      background: #f1ede5;
+      border-left: 6px solid #a6987e;
+      padding: 1.4rem 1.8rem;
+      border-radius: 16px;
+      margin: 1.2rem 0 0.6rem;
+      font-size: 0.98rem;
+      color: #1c2c36;
+    }
+
+    .inset-box strong {
+      font-weight: 550;
+      color: #141f28;
+    }
+
+    .inset-box.tip {
+      border-left-color: #7c8a7a;
+      background: #edefe6;
+    }
+
+    /* 卡片网格 — 用途卡片 + 适合人群(合并在内) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin: 2.4rem 0 2rem;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.8rem 1.6rem 1.8rem;
+      border: 1px solid #e3ddd3;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+      transition: box-shadow 0.2s;
+    }
+
+    .info-card:hover {
+      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
+    }
+
+    .info-card h3 {
+      font-size: 1.2rem;
+      font-weight: 490;
+      margin-bottom: 0.7rem;
+      color: #1c2e38;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .info-card p {
+      font-size: 0.95rem;
+      color: #2d3f4a;
+      line-height: 1.55;
+    }
+
+    .info-card .card-tag {
+      display: inline-block;
+      background: #eae6de;
+      padding: 0.15rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      letter-spacing: 0.03em;
+      color: #3a4b57;
+      text-transform: uppercase;
+      margin-top: 0.8rem;
+    }
+
+    /* 自然链接段落区块 */
+    .link-paragraph {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      border: 1px solid #eae6de;
+      margin-top: 0.8rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .link-paragraph p {
+      font-size: 1.04rem;
+      color: #1e2c36;
+      margin-bottom: 0.9rem;
+    }
+
+    .link-paragraph a {
+      color: #1e4d5e;
+      text-decoration: none;
+      font-weight: 460;
+      border-bottom: 1px solid #bacece;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .link-paragraph a:hover {
+      border-bottom-color: #1e4d5e;
+      color: #0e3440;
+    }
+
+    .link-paragraph .small-note {
+      font-size: 0.88rem;
+      color: #5b6b74;
+      margin-top: 1rem;
+      border-top: 1px dashed #ddd6cb;
+      padding-top: 1rem;
+    }
+
+    /* FAQ摘要 */
+    .faq-summary {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.6rem 2.2rem 2rem;
+      border: 1px solid #eae6de;
+      margin: 2.4rem 0 2.8rem;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.3rem;
+      font-weight: 470;
+      margin-bottom: 1.2rem;
+      color: #1a2e38;
+    }
+
+    .faq-item {
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid #ece7de;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .faq-item .q {
+      font-weight: 470;
+      color: #10222c;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-item .a {
+      color: #384b57;
+      font-size: 0.95rem;
+    }
+
+    /* 脚注 */
+    .colophon {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #7f8b92;
+      border-top: 1px solid #e0d9cf;
+      padding-top: 2rem;
+      margin-top: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .colophon a {
+      color: #5c6f7a;
+      text-decoration: none;
+      border-bottom: 1px dotted #c2bcb2;
+    }
+
+    /* 响应细节提升 */
+    @media (max-width: 500px) {
+      .text-block {
+        padding: 1.4rem 1.2rem;
+      }
+      .link-paragraph {
+        padding: 1.5rem 1.3rem;
+      }
+      .faq-summary {
+        padding: 1.3rem 1.3rem;
+      }
+      .info-card {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 主视觉卡片：文章式抬头 -->
+  <div class="hero-card">
+    <h1>日常查询 · 对照与延伸阅读</h1>
+    <div class="meta-line">
+      <span>信息卡片</span>
+      <span>MK体育 参考页</span>
+      <span>2025</span>
+    </div>
+    <p>对于经常需要查阅运动资料、对比赛事背景或延伸了解体育信息的读者，一份结构清晰的参考页可以节省不少精力。以下内容从使用场景、受众及常见问题切入，围绕日常快速定位信息而设计。</p>
+  </div>
+
+  <!-- 段落 + 提示框混合 -->
+  <div class="reading-section">
+    <div class="text-block">
+      <h2>为何以「对照」作为起点</h2>
+      <p>体育信息往往包含大量数据、历史记录和规则细节，单纯浏览难以形成脉络。许多读者习惯同时打开多个标签页进行横向对比，此时一个信息层级分明的页面能帮助快速定位。将用途、人群与常见疑问组合成独立卡片，正是基于这种对照习惯。</p>
+      <div class="inset-box">
+        <strong>📌 延伸参考：</strong> 如果你正在整理某类运动的数据或赛季记录，可以先将关键指标拆解为卡片结构，再逐一补充来源。<br>
+        <span style="display:inline-block; margin-top: 0.3rem; font-size:0.9rem; color:#3b525e;">—— 来自信息整理笔记</span>
+      </div>
+      <p style="margin-top: 0.6rem;">卡片式布局不仅能容纳文字，也能自然留出视觉呼吸感。在体育内容中，不同项目的规则、赛制、装备差异很大，分开陈列更利于快速检索。</p>
+    </div>
+
+    <!-- 用途卡片 + 适合人群 (放在grid里) -->
+    <div class="card-grid">
+      <div class="info-card">
+        <h3>📋 赛事速查</h3>
+        <p>联赛赛程、积分表、对阵记录等常规查询，卡片标题直接对应需求，减少翻页次数。适合赛前准备或赛后复盘时快速对照。</p>
+        <span class="card-tag">常用场景</span>
+      </div>
+      <div class="info-card">
+        <h3>🧑‍🤝‍🧑 资料整理者</h3>
+        <p>教练、体育编辑、数据分析爱好者，需要将分散的信息按统一格式归纳。卡片可作为信息容器，方便后续扩展或导出。</p>
+        <span class="card-tag">适合人群</span>
+      </div>
+      <div class="info-card">
+        <h3>🔍 规则延伸</h3>
+        <p>从某一项运动的基础规则延伸到历史变更、判例解释，适合深度阅读者以及需要撰写说明材料的用户。</p>
+        <span class="card-tag">阅读延伸</span>
+      </div>
+      <div class="info-card">
+        <h3>📚 对照学习</h3>
+        <p>同时对比多个体育项目的术语、计分方式或装备标准，尤其适合跨领域爱好者或通识内容创作者。</p>
+        <span class="card-tag">适合人群</span>
+      </div>
+    </div>
+
+    <div class="text-block">
+      <h2>从卡片到段落：保持承接</h2>
+      <p>用途卡片与人群卡片并非孤立存在。例如「赛事速查」和「资料整理者」常常配合使用：整理者将速查内容结构化，再输出为参考文档。因此，卡片之间的承接关系决定了版块顺序——先展示查询场景，再列出对应受众。</p>
+      <div class="inset-box tip">
+        <strong>💡 提示：</strong> 在整理体育相关笔记时，建议把「规则」「数据」「术语」分别归入不同卡片，再通过链接或标签关联。这样既保持独立，又方便交叉引用。
+      </div>
+    </div>
+  </div>
+
+  <!-- 自然链接段落 (嵌入MK体育) -->
+  <div class="link-paragraph">
+    <p>很多体育资料平台会提供聚合信息，而 <a href="https://mofficial-mksports.com">MK体育</a> 在内容归纳上采用了类似的模块化思路，适合作为日常查询的对照站点之一。如果你正在整理多个联赛的数据，或者需要快速回溯某支队伍的近期表现，不妨将其加入书签栏，与其它参考页面配合使用。</p>
+    <p>在延伸阅读过程中，对比不同来源的赛制说明、历史记录或装备参数，往往能发现更多细节。保持信息源的多样性，也是体育爱好者形成独立判断的常见方式。</p>
+    <div class="small-note">📎 标记参考 · 以上内容基于信息卡片组织方式，与实际网站内容结构无关，仅作为用法示例。</div>
+  </div>
+
+  <!-- FAQ摘要  (常见疑问) -->
+  <div class="faq-summary">
+    <h2>❓ 常见疑问摘要</h2>
+    <div class="faq-item">
+      <div class="q">Q：信息卡片适合哪些体育内容？</div>
+      <div class="a">A：规则对比、赛季数据、队伍名单、历史记录等结构化信息都适合。文字不宜过长，每张卡片聚焦一个主题。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">Q：如何让卡片之间产生联系？</div>
+      <div class="a">A：可以通过标题层级、标签颜色或段落中的连接句（例如“与上一张卡片配合使用”）来暗示顺序与关联。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">Q：适合移动端阅读吗？</div>
+      <div class="a">A：卡片式布局对窄屏相对友好，每张卡片宽度自适应，配合适当内边距和字号即可保持可读性。</div>
+    </div>
+    <div style="margin-top: 1rem; font-size:0.92rem; color:#3a4e59; border-top:1px solid #ece7de; padding-top:1rem;">
+      更多延伸讨论可参考<a href="https://mofficial-mksports.com" style="color:#1e4d5e; text-decoration:underline; border:none;">MK体育</a>的版块组织方式，以及通用信息架构实践。
+    </div>
+  </div>
+
+  <!-- 尾注 -->
+  <div class="colophon">
+    信息卡片式参考页 · 日常对照与延伸阅读 · 页面内容仅供示例<br>
+    链接指向 <a href="https://mofficial-mksports.com">MK体育</a> · 请以实际网站信息为准
+  </div>
+</div>
+</body>
+</html>
